@@ -1,14 +1,17 @@
 import os
-import cv2
+import sys
+
 from ultralytics import YOLO
-import yaml
 
-IMAGE_PATH = os.path.join(os.path.dirname(__file__), 'teste3.JPG')  # Caminho para a imagem de entrada
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+IMAGE_PATH = os.path.join(BASE_DIR, "teste3.JPG")
+MODEL_PATH = os.path.join(BASE_DIR, "best.pt")
 
-# Carrega a imagem
-image = cv2.imread(IMAGE_PATH)
+if not os.path.exists(MODEL_PATH):
+    sys.exit(
+        "Arquivo best.pt não encontrado. "
+        "Adicione nessa pasta o peso YOLO treinado, com o nome exato best.pt."
+    )
 
-# Inicializa o modelo YOLO
-model_path = r'C:\Mestrado\treinamentos\train3\weights\best.pt'
-model = YOLO(model_path)  # Carrega um modelo personalizado
-model.predict(IMAGE_PATH, save = True , save_txt = True)
+model = YOLO(MODEL_PATH)
+model.predict(IMAGE_PATH, save=True, save_txt=True)
